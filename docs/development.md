@@ -42,7 +42,7 @@ Current local verification:
 
 ```text
 Ruff: all checks passed
-pytest: 201 passed
+pytest: 202 passed
 ```
 
 ## Packaging

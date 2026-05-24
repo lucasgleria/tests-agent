@@ -2,6 +2,7 @@ from contextlib import closing
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
+import app.services.memory_service as memory_service_module
 from app.services.memory_service import (
     MemoryService,
     configured_history_backend,
@@ -39,6 +40,44 @@ def test_memory_service_saves_and_lists_history() -> None:
     assert records[0].status == "NEGATIVO"
     assert records[0].model_used == "deterministic-mvp"
     assert records[0].agent_version == "0.1.0"
+
+    db_path.unlink()
+
+
+def test_memory_service_ids_stay_unique_when_clock_does_not_advance(monkeypatch) -> None:
+    db_path = Path("data/history/test_unique_ids.sqlite")
+    if db_path.exists():
+        db_path.unlink()
+
+    class FrozenDateTime:
+        @staticmethod
+        def now(tz=None):
+            return datetime(2026, 5, 24, 12, 0, 0, tzinfo=tz or UTC)
+
+    monkeypatch.setattr(memory_service_module, "datetime", FrozenDateTime)
+
+    service = MemoryService(db_path)
+    first = service.save_analysis(
+        command="analyze-text",
+        input_summary="First issue",
+        status="NEGATIVO",
+        priority="ALTA",
+        risk_score=9,
+        report_path="reports/generated/first.md",
+    )
+    second = service.save_analysis(
+        command="analyze-text",
+        input_summary="Second issue",
+        status="NEGATIVO",
+        priority="ALTA",
+        risk_score=8,
+        report_path="reports/generated/second.md",
+    )
+    first_review = service.save_review(first.analysis_id, reviewer="analyst", decision="approved")
+    second_review = service.save_review(second.analysis_id, reviewer="analyst", decision="rejected")
+
+    assert first.analysis_id != second.analysis_id
+    assert first_review.review_id != second_review.review_id
 
     db_path.unlink()
 

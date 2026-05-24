@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from io import StringIO
 from pathlib import Path
+from uuid import uuid4
 
 from app.agents.guardrails import redact_secrets
 from app.services.env_loader import load_project_env
@@ -20,6 +21,10 @@ VALID_REVIEW_DECISIONS = {"approved", "rejected", "needs-changes"}
 VALID_HISTORY_BACKENDS = {"sqlite", "postgres"}
 
 load_project_env()
+
+
+def _new_record_id(prefix: str) -> str:
+    return f"{prefix}-{uuid4().hex}"
 
 
 @dataclass(frozen=True, slots=True)
@@ -100,7 +105,7 @@ class MemoryService:
         agent_version: str = "0.1.0",
     ) -> HistoryRecord:
         created_at = datetime.now(UTC).isoformat()
-        analysis_id = f"analysis-{datetime.now(UTC).strftime('%Y%m%d%H%M%S%f')}"
+        analysis_id = _new_record_id("analysis")
         record = HistoryRecord(
             analysis_id=analysis_id,
             created_at=created_at,
@@ -222,7 +227,7 @@ class MemoryService:
             raise ValueError(f"Analysis not found: {analysis_id}")
         normalized_decision = _normalize_decision(decision)
         created_at = datetime.now(UTC).isoformat()
-        review_id = f"review-{datetime.now(UTC).strftime('%Y%m%d%H%M%S%f')}"
+        review_id = _new_record_id("review")
         record = ReviewRecord(
             review_id=review_id,
             analysis_id=analysis_id,

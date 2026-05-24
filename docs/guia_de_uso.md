@@ -116,7 +116,7 @@ Resultado atual esperado:
 
 ```text
 All checks passed
-201 passed
+202 passed
 ```
 
 ## 4. Configuracao por Variaveis de Ambiente

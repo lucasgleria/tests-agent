@@ -14,6 +14,7 @@ from app.services.memory_service import (
     HistoryRecord,
     HistorySummary,
     ReviewRecord,
+    _new_record_id,
     _normalize_optional_filter,
     _normalize_optional_min_risk_score,
     _record_from_row,
@@ -44,7 +45,7 @@ class PostgresMemoryService:
         agent_version: str = "0.1.0",
     ) -> HistoryRecord:
         created_at = datetime.now(UTC).isoformat()
-        analysis_id = f"analysis-{datetime.now(UTC).strftime('%Y%m%d%H%M%S%f')}"
+        analysis_id = _new_record_id("analysis")
         record = HistoryRecord(
             analysis_id=analysis_id,
             created_at=created_at,
@@ -166,7 +167,7 @@ class PostgresMemoryService:
             raise ValueError(f"Analysis not found: {analysis_id}")
         normalized_decision = _normalize_decision(decision)
         created_at = datetime.now(UTC).isoformat()
-        review_id = f"review-{datetime.now(UTC).strftime('%Y%m%d%H%M%S%f')}"
+        review_id = _new_record_id("review")
         record = ReviewRecord(
             review_id=review_id,
             analysis_id=analysis_id,
