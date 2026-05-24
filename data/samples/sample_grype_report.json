@@ -1,0 +1,34 @@
+{
+  "source": {
+    "type": "image",
+    "target": {
+      "userInput": "registry.example.test/demo-api:1.0"
+    }
+  },
+  "matches": [
+    {
+      "vulnerability": {
+        "id": "CVE-2024-23456",
+        "namespace": "debian:distro:debian:12",
+        "severity": "Critical",
+        "description": "Demo OpenSSL package vulnerability with CWE-787 memory corruption impact.",
+        "fix": {
+          "versions": ["3.0.11-1"]
+        },
+        "cvss": [
+          {
+            "version": "3.1",
+            "metrics": {
+              "baseScore": 9.8
+            }
+          }
+        ]
+      },
+      "artifact": {
+        "name": "openssl",
+        "version": "3.0.9-1",
+        "type": "deb"
+      }
+    }
+  ]
+}

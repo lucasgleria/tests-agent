@@ -1,0 +1,20 @@
+{
+  "projectName": "demo-web",
+  "displayTargetFile": "package-lock.json",
+  "vulnerabilities": [
+    {
+      "id": "SNYK-JS-LODASH-567746",
+      "title": "Prototype Pollution",
+      "packageName": "lodash",
+      "version": "4.17.15",
+      "severity": "high",
+      "description": "Prototype pollution vulnerability in lodash. Related to CVE-2021-23337 and CWE-1321.",
+      "identifiers": {
+        "CVE": ["CVE-2021-23337"],
+        "CWE": ["CWE-1321"]
+      },
+      "fixedIn": ["4.17.21"],
+      "exploit": "mature"
+    }
+  ]
+}

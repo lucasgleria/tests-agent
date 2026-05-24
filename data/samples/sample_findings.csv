@@ -1,0 +1,3 @@
+id,title,description,source,affected_asset,asset_exposure,severity,confidence,cve_ids,cwe_ids,evidence,business_criticality,data_sensitivity
+csv-001,Outdated public service,High confidence CVE-2024-12345 on internet-facing outdated service,sample-csv,api-01,internet,high,high,CVE-2024-12345,,Scanner matched vulnerable version,high,medium
+csv-002,Internal hardening note,Optional low severity header improvement on internal admin panel,sample-csv,admin-01,internal,low,medium,,,Manual review note,low,low

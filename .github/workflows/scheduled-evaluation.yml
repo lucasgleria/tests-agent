@@ -1,0 +1,31 @@
+name: Scheduled Evaluation
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 9 * * 1"
+
+jobs:
+  evaluation:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: python -m pip install -e .[dev,api,web,llm]
+
+      - name: Create evaluation bundle
+        run: python -m app.interfaces.cli evaluation-bundle --output-dir reports/generated/evaluation-bundles
+
+      - name: Upload evaluation bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: scheduled-evaluation-bundle
+          path: reports/generated/evaluation-bundles

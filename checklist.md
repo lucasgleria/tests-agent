@@ -1,0 +1,48 @@
+- [x] Estrutura do projeto
+- [x] Schemas principais
+- [x] Agente monoagente defensivo
+- [x] Guardrails e redacao de segredos
+- [x] Calculo deterministico de risco
+- [x] CLI
+- [x] Analise de texto
+- [x] Analise de arquivos genericos
+- [x] Parsers de scanners defensivos
+- [x] Consulta CVE offline/live
+- [x] Consulta EPSS offline/live
+- [x] Base de conhecimento local
+- [x] Busca e refresh de indice local de conhecimento
+- [x] Relatorios Markdown, HTML, JSON e PDF
+- [x] Endpoint API dedicado para gerar relatorios Markdown, HTML, JSON e PDF
+- [x] Historico SQLite
+- [x] Retencao local de historico
+- [x] Exportacao JSON/CSV de historico
+- [x] Resumo de historico
+- [x] Filtros de historico por status, prioridade e score minimo
+- [x] Fila de revisao humana
+- [x] Registro e exportacao de revisoes humanas
+- [x] Filtro de revisoes por decisao
+- [x] API FastAPI com autenticacao por papeis, expiracao opcional, rate limit e logs redigidos
+- [x] Interface Web Streamlit
+- [x] LLM opcional configuravel por .env
+- [x] Dataset de avaliacao com 50 casos
+- [x] Comparacao baseline vs knowledge
+- [x] Exportacao de metricas de avaliacao em JSON/CSV
+- [x] Matriz de confusao e dados prontos para graficos do TCC
+- [x] Bundle de evidencias de avaliacao para execucao manual ou agendada
+- [x] CI com Ruff e pytest
+- [x] Documentacao principal atualizada
+- [x] Dataset ampliado com casos de racional de revisao prontos para especialista ou professor
+- [x] Formatos de scanner Grype e Snyk
+- [x] Base vetorial opcional com ChromaDB
+- [x] Configuracao para escolher backend de conhecimento simples, vector local ou ChromaDB
+- [x] Interface Web com metricas de avaliacao e historico
+- [x] Endpoint/API para baixar diretamente arquivo de relatorio salvo
+- [x] Autenticacao local por tokens com papeis e expiracao opcional
+- [x] Armazenamento PostgreSQL opcional
+- [x] Suporte a modelos locais via Ollama
+- [x] Modo multiagente defensivo deterministico
+- [x] Agendamento de avaliacoes via GitHub Actions
+- [x] Exploracao automatizada de vulnerabilidades mantida fora do escopo
+- [x] Payloads ofensivos mantidos fora do escopo
+- [x] Varredura ativa contra sistemas publicos mantida fora do escopo
+- [x] Bypass de autenticacao mantido fora do escopo

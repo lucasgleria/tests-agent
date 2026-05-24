@@ -1,0 +1,48 @@
+# Security Analysis Report
+
+Generated at: {{ report.generated_at }}
+Project: {{ report.project_name }}
+Report ID: {{ report.report_id }}
+Agent version: {{ agent_version }}
+
+## 1. Executive Summary
+
+{{ report.executive_summary }}
+
+## 2. Overall Result
+
+- Total findings: {{ report.total_findings }}
+- Positive findings: {{ report.positive_count }}
+- Negative findings: {{ report.negative_count }}
+- Inconclusive findings: {{ report.inconclusive_count }}
+- Critical priority: {{ report.critical_count }}
+- High priority: {{ report.high_count }}
+- Medium priority: {{ report.medium_count }}
+- Low priority: {{ report.low_count }}
+
+## 3. Findings Table
+
+| Finding ID | Status | Priority | Risk Score |
+| --- | --- | --- | --- |
+{% for result in results -%}
+| {{ result.finding_id }} | {{ result.status }} | {{ result.risk_level }} | {{ result.risk_score }} |
+{% endfor %}
+
+## 4. Finding Details
+
+{% for detail in details -%}
+{{ detail }}
+
+{% endfor -%}
+
+## 5. Final Recommendations
+
+{% for recommendation in report.final_recommendations -%}
+- {{ recommendation }}
+{% endfor %}
+
+## 6. Limitations
+
+- This MVP analysis is based only on user-provided data.
+- External CVE, EPSS, scanner, and knowledge enrichment are limited to configured local or explicitly enabled sources.
+- The report supports triage and does not replace human validation.

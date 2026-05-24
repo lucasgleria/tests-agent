@@ -1,0 +1,31 @@
+{
+  "results": [
+    {
+      "source": "package-lock.json",
+      "packages": [
+        {
+          "package": {
+            "name": "minimist",
+            "version": "0.0.8",
+            "ecosystem": "npm"
+          },
+          "vulnerabilities": [
+            {
+              "id": "GHSA-vh95-rmgr-6w4m",
+              "summary": "Prototype Pollution in minimist",
+              "details": "minimist before 1.2.6 is vulnerable to prototype pollution.",
+              "aliases": ["CVE-2021-44906", "CWE-1321"],
+              "severity": [
+                {
+                  "type": "CVSS_V3",
+                  "score": "9.8"
+                }
+              ],
+              "fixed_versions": ["1.2.6"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

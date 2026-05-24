@@ -1,0 +1,58 @@
+[project]
+name = "cybersec-analyst-agent"
+version = "0.1.0"
+description = "Defensive cybersecurity analysis agent for vulnerability triage and reporting."
+requires-python = ">=3.11"
+dependencies = [
+    "agno>=1.0.0",
+    "jinja2>=3.1.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+]
+api = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+    "python-multipart>=0.0.9",
+]
+web = [
+    "streamlit>=1.36.0",
+]
+llm = [
+    "openai>=1.0.0",
+]
+local = [
+    "ollama>=0.4.0",
+]
+vector = [
+    "chromadb>=0.5.0",
+]
+postgres = [
+    "psycopg[binary]>=3.1.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+exclude = ["data*", "docs*", "knowledge_docs*", "reports*", "tests*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-p no:cacheprovider"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = [
+    "data/cache",
+    "data/history",
+    "reports/generated",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]

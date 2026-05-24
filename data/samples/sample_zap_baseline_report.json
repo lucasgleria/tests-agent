@@ -1,0 +1,28 @@
+{
+  "@version": "2.15.0",
+  "site": [
+    {
+      "@name": "https://example.test",
+      "@host": "example.test",
+      "alerts": [
+        {
+          "pluginid": "10020",
+          "alert": "Missing Anti-clickjacking Header",
+          "name": "Missing Anti-clickjacking Header",
+          "riskcode": "2",
+          "confidence": "2",
+          "riskdesc": "Medium (Medium)",
+          "desc": "The response does not include a frame protection header.",
+          "cweid": "1021",
+          "instances": [
+            {
+              "uri": "https://example.test/login",
+              "method": "GET",
+              "evidence": "X-Frame-Options header missing"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

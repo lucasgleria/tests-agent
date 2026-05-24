@@ -1,0 +1,15 @@
+{
+  "id": "sample-001",
+  "title": "Outdated web component exposed to the internet",
+  "description": "The scanner reported an outdated web framework version on an internet-facing application. The report references CVE-2024-0001 and indicates high confidence evidence.",
+  "source": "sample",
+  "affected_asset": "web-app-01",
+  "asset_exposure": "internet",
+  "severity": "high",
+  "confidence": "high",
+  "cve_ids": ["CVE-2024-0001"],
+  "cwe_ids": [],
+  "evidence": "Version banner indicates vulnerable release family.",
+  "business_criticality": "high",
+  "data_sensitivity": "medium"
+}

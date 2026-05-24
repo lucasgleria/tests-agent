@@ -1,0 +1,18 @@
+{
+  "CVE-2024-12345": {
+    "description": "Mock CVE used for local testing. It represents a high severity vulnerability in an internet-facing outdated service.",
+    "severity": "high",
+    "cvss_score": 8.6,
+    "references": [
+      "https://nvd.nist.gov/vuln/detail/CVE-2024-12345"
+    ]
+  },
+  "CVE-2024-0001": {
+    "description": "Mock CVE used for local testing. It represents a medium severity vulnerability in a software component.",
+    "severity": "medium",
+    "cvss_score": 6.5,
+    "references": [
+      "https://nvd.nist.gov/vuln/detail/CVE-2024-0001"
+    ]
+  }
+}

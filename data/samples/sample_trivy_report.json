@@ -1,0 +1,23 @@
+{
+  "SchemaVersion": 2,
+  "ArtifactName": "demo-web:latest",
+  "ArtifactType": "container_image",
+  "Results": [
+    {
+      "Target": "demo-web:latest (debian 12)",
+      "Class": "os-pkgs",
+      "Type": "debian",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2024-12345",
+          "PkgName": "openssl",
+          "InstalledVersion": "3.0.0",
+          "FixedVersion": "3.0.8",
+          "Severity": "HIGH",
+          "Title": "OpenSSL vulnerable package detected",
+          "Description": "The container image includes an outdated OpenSSL package with a known CVE."
+        }
+      ]
+    }
+  ]
+}

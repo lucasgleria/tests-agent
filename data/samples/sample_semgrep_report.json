@@ -1,0 +1,19 @@
+{
+  "version": "1.80.0",
+  "results": [
+    {
+      "check_id": "python.flask.security.audit.app-run-param-config.avoid_app_run_with_bad_host",
+      "path": "app/server.py",
+      "start": {
+        "line": 42
+      },
+      "extra": {
+        "message": "Flask app is configured to bind to all interfaces; review exposure before deployment.",
+        "severity": "WARNING",
+        "metadata": {
+          "cwe": ["CWE-200"]
+        }
+      }
+    }
+  ]
+}
