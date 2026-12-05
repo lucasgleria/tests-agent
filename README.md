@@ -108,3 +108,7 @@ Root Markdown files are intentionally short:
 Generated reports, local history, local caches, `.env`, build metadata, and temporary audit folders are ignored by `.gitignore`. Keep reusable sample inputs under `data/samples/` and generated evidence under `reports/generated/`.
 
 Do not commit real secrets, production scan exports, private customer data, or local database files.
+
+---
+
+If this project helps you, you can support it with a coffee: [buymeacoffee.com/lucasleria](https://buymeacoffee.com/lucasleria)
